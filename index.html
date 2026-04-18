@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Mart — Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --sidebar-bg: #f8f8f8;
+            --surface: #f2f2f2;
+            --surface2: #e8e8e8;
+            --accent: #E85D26;
+            --accent-light: #c94d1a;
+            --text: #111111;
+            --text-muted: #555555;
+            --text-dim: #999999;
+            --border: #e0e0e0;
+            --code-bg: #f5f5f5;
+            --success: #2e7d32;
+            --warning: #e65100;
+            --info: #1565c0;
+            --sidebar-width: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #777777;
+            font-weight: 500;
+        }
+
+        .sidebar-nav { padding: 16px 0; }
+
+        .nav-section {
+            padding: 8px 20px 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 8px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+            border-left: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(0,0,0,0.04);
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            border-left-color: var(--accent);
+            background: rgba(232, 93, 38, 0.08);
+        }
+
+        .nav-item .nav-icon {
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            max-width: 900px;
+            padding: 60px 64px;
+        }
+
+        /* SECTIONS */
+        .doc-section {
+            display: none;
+        }
+
+        .doc-section.active {
+            display: block;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #111111;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            color: #111111;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .lead {
+            font-size: 17px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        /* CODE */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            padding: 2px 7px;
+            border-radius: 4px;
+            color: #c94d1a;
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            position: relative;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #1a1a1a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .code-label {
+            position: absolute;
+            top: 12px; right: 16px;
+            font-size: 11px;
+            color: #999999;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* CALLOUTS */
+        .callout {
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-left: 3px solid;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+        .callout-content { flex: 1; }
+        .callout-content p { margin: 0; font-size: 14px; }
+        .callout-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+
+        .callout.info { background: rgba(33, 150, 243, 0.08); border-color: var(--info); }
+        .callout.info .callout-title { color: var(--info); }
+        .callout.warning { background: rgba(255, 152, 0, 0.08); border-color: var(--warning); }
+        .callout.warning .callout-title { color: var(--warning); }
+        .callout.success { background: rgba(76, 175, 80, 0.08); border-color: var(--success); }
+        .callout.success .callout-title { color: var(--success); }
+        .callout.danger { background: rgba(232, 93, 38, 0.08); border-color: var(--accent); }
+        .callout.danger .callout-title { color: var(--accent); }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--surface);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: #111111;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* STEPS */
+        .steps { margin: 24px 0; }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .step-num {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card-icon { font-size: 24px; margin-bottom: 10px; }
+        .card h4 { font-size: 15px; font-weight: 700; color: #111111; margin-bottom: 6px; }
+        .card p { font-size: 13px; margin: 0; }
+
+        /* IMAGE PLACEHOLDER */
+        .img-placeholder {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-dim);
+        }
+
+        .img-placeholder .img-icon { font-size: 32px; margin-bottom: 8px; }
+        .img-placeholder .img-name { font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+        .img-placeholder p { font-size: 13px; margin: 4px 0 0; }
+
+        /* BADGE */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-orange { background: rgba(232,93,38,0.15); color: var(--accent); }
+        .badge-green { background: rgba(76,175,80,0.15); color: var(--success); }
+        .badge-blue { background: rgba(33,150,243,0.15); color: var(--info); }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, rgba(232,93,38,0.1) 0%, transparent 60%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 { margin-bottom: 12px; color: #111111; }
+
+        .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+        /* FILE TREE */
+        .file-tree {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .file-tree .dir { color: #1565c0; }
+        .file-tree .file { color: #1a1a1a; }
+        .file-tree .comment { color: #888888; font-style: italic; }
+        .file-tree .important { color: var(--accent); font-weight: 700; }
+
+        /* DIVIDER */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 40px 0;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        strong { color: #111111; font-weight: 700; }
+
+        /* SCROLL */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cccccc; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <a class="sidebar-logo" href="#">
+            <div class="logo-icon">🍕</div>
+            <div>
+                <div class="logo-text">Pizza Mart</div>
+                <div class="logo-sub">Documentation v1.0</div>
+            </div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Introduction</div>
+        <a class="nav-item active" href="#" onclick="show('intro')">🏠 Overview</a>
+        <a class="nav-item" href="#" onclick="show('requirements')">⚙️ Requirements</a>
+        <a class="nav-item" href="#" onclick="show('quickstart')">🚀 Quick Start</a>
+        <a class="nav-item" href="#" onclick="show('structure')">📁 Project Structure</a>
+
+        <div class="nav-section">Configuration</div>
+        <a class="nav-item" href="#" onclick="show('config')">🔧 app_config.dart</a>
+        <a class="nav-item" href="#" onclick="show('menu')">📄 PDF Menu</a>
+        <a class="nav-item" href="#" onclick="show('icons')">🎨 Menu Icons</a>
+        <a class="nav-item" href="#" onclick="show('telegram')">📱 Telegram Notifications</a>
+        <a class="nav-item" href="#" onclick="show('wordpress')">🌐 WordPress</a>
+        <a class="nav-item" href="#" onclick="show('onboarding')">🎯 Onboarding</a>
+
+        <div class="nav-section">Design</div>
+        <a class="nav-item" href="#" onclick="show('appicon')">🖼️ App Icon</a>
+        <a class="nav-item" href="#" onclick="show('splash')">💫 Splash Screen</a>
+        <a class="nav-item" href="#" onclick="show('colors')">🎨 Colors &amp; Theme</a>
+
+        <div class="nav-section">Notifications</div>
+        <a class="nav-item" href="#" onclick="show('firebase')">🔔 Firebase FCM</a>
+
+        <div class="nav-section">Publishing</div>
+        <a class="nav-item" href="#" onclick="show('signing')">🔐 APK Signing</a>
+        <a class="nav-item" href="#" onclick="show('build')">📦 Build APK</a>
+        <a class="nav-item" href="#" onclick="show('rustore')">🏪 Publishing</a>
+
+        <div class="nav-section">Help</div>
+        <a class="nav-item" href="#" onclick="show('faq')">❓ FAQ</a>
+        <a class="nav-item" href="#" onclick="show('contacts')">📞 Contacts</a>
+        <a class="nav-item" href="#" onclick="show('changelog')">📝 Changelog</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- INTRO -->
+    <div id="intro" class="doc-section active">
+        <div class="hero">
+            <h1>🍕 Pizza Mart</h1>
+            <p class="lead">A universal Flutter mobile app template for restaurants, cafes and bars. Fully customizable for any venue in 15 minutes via a single configuration file.</p>
+            <div class="hero-badges">
+                <span class="badge badge-orange">Flutter 3.41.6</span>
+                <span class="badge badge-green">Android + iOS</span>
+                <span class="badge badge-blue">WordPress API</span>
+                <span class="badge badge-orange">Firebase FCM</span>
+                <span class="badge badge-green">Telegram Bot</span>
+            </div>
+        </div>
+
+        <div class="img-placeholder">
+            
+            <img src="images/scr1.png" alt="Home screen" style="max-width:300px; border-radius:8px; margin:16px 0;">
+            <p>Home screen screenshot</p>
+        </div>
+
+        <h2>What's Included</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h4>Home</h4>
+                <p>Banner, gallery, news, contacts</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h4>PDF Menu</h4>
+                <p>Built-in PDF file viewer</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h4>Reservation</h4>
+                <p>Form → instant Telegram notification</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📰</div>
+                <h4>News</h4>
+                <p>Loaded from your WordPress site</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖼️</div>
+                <h4>Gallery</h4>
+                <p>Photos from WordPress media library</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h4>Contacts</h4>
+                <p>Phone, address, map, social media</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔔</div>
+                <h4>Push Notifications</h4>
+                <p>Firebase Cloud Messaging</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h4>Onboarding</h4>
+                <p>3 screens shown on first launch</p>
+            </div>
+        </div>
+
+        <h2>App Screens</h2>
+
+        <p style="color:#555; font-size:14px; margin-bottom:20px;">Onboarding — three screens on first launch</p>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:32px;">
+            <div style="text-align:center;">
+                <img src="images/intro1.png" alt="Onboarding 1" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 1</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/intro2.png" alt="Onboarding 2" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 2</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/intro3.png" alt="Onboarding 3" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 3</p>
+            </div>
+        </div>
+
+        <p style="color:#555; font-size:14px; margin-bottom:20px;">Home &amp; Reservation</p>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:32px;">
+            <div style="text-align:center;">
+                <img src="images/scr1.png" alt="Splash" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Home 1</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/scr2.png" alt="Home" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Home 2</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/scr3.png" alt="Menu" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Table Reservation</p>
+            </div>
+        </div>
+
+        <p style="color:#555; font-size:14px; margin-bottom:20px;">Menu, News &amp; Contacts</p>
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:32px;">
+            <div style="text-align:center;">
+                <img src="images/scr4.png" alt="News" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Menu</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/scr5.png" alt="Reservation" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">News</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/scr6.png" alt="Gallery" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">News Article</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/scr7.png" alt="Contacts" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Contacts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUIREMENTS -->
+    <div id="requirements" class="doc-section">
+        <h1>⚙️ Requirements</h1>
+        <p class="lead">Before you start, make sure all required tools are installed on your computer.</p>
+
+        <h2>Hosting Requirements (for News &amp; Gallery)</h2>
+        <p>If you want to use news and gallery in the app, you need hosting with WordPress installed. If you don't need them — hosting is optional.</p>
+        <table>
+            <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+            <tr><td><strong>PHP</strong></td><td>7.4+</td><td>8.1+</td></tr>
+            <tr><td><strong>MySQL</strong></td><td>5.7+</td><td>8.0+</td></tr>
+            <tr><td><strong>WordPress</strong></td><td>5.0+</td><td>6.0+</td></tr>
+            <tr><td><strong>SSL Certificate</strong></td><td>Required (HTTPS)</td><td>Let's Encrypt (free)</td></tr>
+            <tr><td><strong>Disk Space</strong></td><td>1 GB</td><td>5+ GB</td></tr>
+            <tr><td><strong>WordPress REST API</strong></td><td>Enabled by default</td><td>—</td></tr>
+        </table>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">No Hosting Needed</div>
+                <p>If you don't need hosting — leave <code>wordpressUrl = ''</code> in the config. The news and gallery sections will hide automatically.</p>
+            </div>
+        </div>
+
+        <h2>Required Tools</h2>
+        <table>
+            <tr><th>Tool</th><th>Version</th><th>Link</th></tr>
+            <tr><td><strong>Flutter SDK</strong></td><td>3.41.6 and above</td><td><a href="https://flutter.dev/docs/get-started/install">flutter.dev</a></td></tr>
+            <tr><td><strong>Android Studio</strong></td><td>2024.1+</td><td><a href="https://developer.android.com/studio">developer.android.com</a></td></tr>
+            <tr><td><strong>Dart SDK</strong></td><td>3.9.0+</td><td>Included with Flutter</td></tr>
+            <tr><td><strong>Java JDK</strong></td><td>17+</td><td><a href="https://adoptium.net">adoptium.net</a></td></tr>
+            <tr><td><strong>Git</strong></td><td>Any</td><td><a href="https://git-scm.com">git-scm.com</a></td></tr>
+        </table>
+
+        <h2>Installing Flutter</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Download Flutter SDK</h4>
+                    <p>Go to <a href="https://flutter.dev/docs/get-started/install">flutter.dev</a> and download Flutter SDK for your operating system.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Unzip the Archive</h4>
+                    <p>Extract to a folder with no spaces or special characters, e.g. <code>C:\flutter</code></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Add to PATH</h4>
+                    <p>Add <code>C:\flutter\bin</code> to your system PATH environment variable.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Verify Installation</h4>
+                    <pre><code>flutter doctor</code></pre>
+                    <p>All items should show a green checkmark ✓</p>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <div class="callout info">
+            <div class="callout-icon">ℹ️</div>
+            <div class="callout-content">
+                <div class="callout-title">Tip</div>
+                <p>If <code>flutter doctor</code> shows errors — follow the instructions in the command output to fix them.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK START -->
+    <div id="quickstart" class="doc-section">
+        <h1>🚀 Quick Start</h1>
+        <p class="lead">Get the app running in just a few minutes.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Unzip the Archive</h4>
+                    <p>Extract the downloaded source files archive to a convenient folder.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Open the Project in Android Studio</h4>
+                    <p>Launch Android Studio → <strong>File → Open</strong> → select the project folder.</p>
+                    <a href="images/andr1.jpg" target="_blank">
+                        <img src="images/andr1.jpg" alt="Opening project" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+                    </a>
+                    <p style="font-size:13px; color:#888; margin-top:4px;">Opening a project in Android Studio</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Install Dependencies</h4>
+                    <p>Run in the Android Studio terminal:</p>
+                    <pre><code>flutter pub get</code></pre>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Launch Emulator or Connect a Device</h4>
+                    <p>In Android Studio select a device from the dropdown at the top.</p>
+                </div>
+            </div>
+           <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h4>Press Run ▶</h4>
+                    <p>The app will build and launch on your device.</p>
+                    <a href="images/andr2.jpg" target="_blank">
+                        <img src="images/andr2.jpg" alt="Кнопка Run" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+                    </a>
+                    <p style="font-size:13px; color:#888; margin-top:4px;">Run button in Android Studio</p>
+                </div>
+            </div>
+
+        <div class="callout success">
+            <div class="callout-icon">✅</div>
+            <div class="callout-content">
+                <div class="callout-title">Done!</div>
+                <p>The app is running. Now configure it for your venue in <code>lib/config/app_config.dart</code></p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- STRUCTURE -->
+    <div id="structure" class="doc-section">
+        <h1>📁 Project Structure</h1>
+        <p class="lead">An overview of the project files and folders.</p>
+
+        <div class="file-tree">
+<span class="dir">pizza_mart/</span>
+├── <span class="dir">assets/</span>
+│   ├── <span class="dir">icon/</span>
+│   │   └── <span class="file">icon.png</span>          <span class="comment">← app icon 1024x1024</span>
+│   ├── <span class="dir">intro/</span>
+│   │   ├── <span class="file">intro1.jpg</span>        <span class="comment">← onboarding images</span>
+│   │   ├── <span class="file">intro2.jpg</span>
+│   │   └── <span class="file">intro3.jpg</span>
+│   └── <span class="dir">pdfs/</span>
+│       ├── <span class="file">food.pdf</span>          <span class="comment">← PDF menu files</span>
+│       ├── <span class="file">drinks.pdf</span>
+│       └── <span class="file">desserts.pdf</span>
+├── <span class="dir">lib/</span>
+│   ├── <span class="dir">config/</span>
+│   │   └── <span class="important">app_config.dart</span>   <span class="comment">← ALL SETTINGS HERE</span>
+│   ├── <span class="dir">screens/</span>
+│   │   ├── <span class="file">home_screen.dart</span>
+│   │   ├── <span class="file">menu_screen.dart</span>
+│   │   ├── <span class="file">booking_screen.dart</span>
+│   │   ├── <span class="file">news_screen.dart</span>
+│   │   ├── <span class="file">gallery_screen.dart</span>
+│   │   ├── <span class="file">contacts_screen.dart</span>
+│   │   └── <span class="file">onboarding_screen.dart</span>
+│   ├── <span class="dir">services/</span>
+│   │   └── <span class="file">firebase_service.dart</span>
+│   └── <span class="file">main.dart</span>
+├── <span class="dir">android/</span>
+│   ├── <span class="file">build.gradle.kts</span>       <span class="comment">← root gradle</span>
+│   └── <span class="dir">app/</span>
+│       ├── <span class="file">build.gradle.kts</span>   <span class="comment">← app gradle</span>
+│       ├── <span class="file">google-services.json</span> <span class="comment">← Firebase config</span>
+│       └── <span class="file">key.properties</span>    <span class="comment">← signing credentials</span>
+└── <span class="important">pubspec.yaml</span>               <span class="comment">← project dependencies</span>
+        </div>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">Main Configuration File</div>
+                <p>Everything needed to configure the app is in <code>lib/config/app_config.dart</code>. You don't need to edit any other files for basic setup.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIG -->
+    <div id="config" class="doc-section">
+        <h1>🔧 Configuring app_config.dart</h1>
+        <p class="lead">The main configuration file. This is where you set everything — app name, contacts, colors, menu and more.</p>
+
+        <p>File path: <code>lib/config/app_config.dart</code></p>
+
+        <h2>General</h2>
+        <pre><code class="language-dart"><span class="code-label">dart</span>// Restaurant name (displayed in the app)
+static const String appName = 'Pizza Mart';
+
+// Subtitle on the home screen  
+static const String appTagline = 'Delicious food delivered to you';</code></pre>
+
+        <h2>Contacts</h2>
+        <pre><code>static const String phone = '+1 (555) 000-0000';
+static const String whatsapp = '15550000000'; // no spaces or +
+static const String address = '123 Main Street, New York, NY 10001';
+static const String workingHours = 'Daily 10:00 AM – 11:00 PM';
+static const String instagram = 'https://www.instagram.com/your_account';
+static const String dzen = '';  // leave empty if not needed</code></pre>
+
+        <h2>Map Coordinates</h2>
+        <pre><code>// Find coordinates on Google Maps
+static const double mapLat = 40.712776;  // latitude
+static const double mapLng = -74.005974;  // longitude</code></pre>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">How to Find Coordinates</div>
+                <p>Open Google Maps → find your address → right-click the location → click "What's here?" → copy the coordinates.</p>
+            </div>
+        </div>
+
+        <h2>Home Screen Banner</h2>
+        <pre><code>// Direct image URL (recommended size: 1200x800 px)
+static const String heroBannerUrl = 'https://your-site.com/banner.jpg';</code></pre>
+
+        <h2>Booking</h2>
+        <pre><code>// Deposit info text (leave empty if no deposit required)
+static const String bookingDepositInfo = '$50 deposit per person';
+
+// Set to false to disable booking
+static const bool bookingEnabled = false;</code></pre>
+
+        <h2>Social Media in Contacts</h2>
+        <pre><code>static const bool showWhatsApp = true;
+static const bool showInstagram = true;
+static const bool showDzen = false;</code></pre>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu" class="doc-section">
+        <h1>📄 PDF Menu</h1>
+        <p class="lead">PDF menu files are stored locally in the project and opened with the built-in viewer — no browser required.</p>
+
+        <h2>Step 1 — Prepare PDF Files</h2>
+        <p>Create your PDF menu files. Recommendations:</p>
+        <ul>
+            <li>Optimal size: <strong>up to 3 MB</strong> per file</li>
+            <li>To compress files use <a href="https://ilovepdf.com">ilovepdf.com</a></li>
+            <li>Page orientation: vertical (portrait)</li>
+        </ul>
+
+        <h2>Step 2 — Copy Files to the Project</h2>
+        <p>Copy your PDF files to:</p>
+        <pre><code>assets/pdfs/food.pdf
+assets/pdfs/drinks.pdf
+assets/pdfs/desserts.pdf</code></pre>
+
+       
+
+        <h2>Step 3 — Configure Categories</h2>
+        <p>In <code>app_config.dart</code> configure the category list:</p>
+        <pre><code>static const List&lt;Map&lt;String, dynamic&gt;&gt; menuCategories = [
+  {
+    'title': 'Food',      // category name
+    'icon': 'fa_burger',  // icon
+    'file': 'food.pdf',   // filename in assets/pdfs/
+  },
+  {
+    'title': 'Drinks',
+    'icon': 'fa_martini',
+    'file': 'drinks.pdf',
+  },
+  // Add as many categories as needed...
+];</code></pre>
+
+        <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <div class="callout-title">Important</div>
+                <p>The filename in the <code>'file'</code> field must exactly match the file in <code>assets/pdfs/</code> including the <code>.pdf</code> extension</p>
+            </div>
+        </div>
+
+        <h2>Result</h2>
+        <div class="img-placeholder">
+            
+            <img src="images/scr4.png" alt="Home screen" style="max-width:300px; border-radius:8px; margin:16px 0;">
+            <p>Menu screen with PDF categories</p>
+        </div>
+    </div>
+
+    <!-- ICONS -->
+    <div id="icons" class="doc-section">
+        <h1>🎨 Menu Icons</h1>
+        <p class="lead">The app uses the Font Awesome library with thousands of icons for menu sections.</p>
+
+        <h2>How to Find an Icon</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Open Font Awesome</h4>
+                    <p>Go to <a href="https://fontawesome.com/icons">fontawesome.com/icons</a></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Search for an Icon</h4>
+                    <p>Type the name in the search box: <code>pizza</code>, <code>burger</code>, <code>wine</code>, <code>salad</code>, etc.</p>
+                    <a href="images/andr3.jpg" target="_blank">
+                        <img src="images/andr3.jpg" alt="Иконки" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+                    </a>
+                    <p style="font-size:13px; color:#888; margin-top:4px;">Searching icons on fontawesome.com</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Choose a Free Icon</h4>
+                    <p>Filter by <strong>Free</strong> — only free icons are available without a subscription.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Copy the Icon Name</h4>
+                    <p>Click the icon and copy its name, e.g. <code>pizza-slice</code></p>
+                </div>
+            </div>
+        </div>
+
+        <h2>How to Use in app_config.dart</h2>
+        <p>Add the <code>fa_</code> prefix and replace hyphens with underscores:</p>
+        <table>
+            <tr><th>Name on fontawesome.com</th><th>In app_config.dart</th></tr>
+            <tr><td><code>pizza-slice</code></td><td><code>fa_pizza</code></td></tr>
+            <tr><td><code>burger</code></td><td><code>fa_burger</code></td></tr>
+            <tr><td><code>martini-glass</code></td><td><code>fa_martini</code></td></tr>
+            <tr><td><code>bowl-food</code></td><td><code>fa_bowl</code></td></tr>
+            <tr><td><code>mug-hot</code></td><td><code>fa_mug</code></td></tr>
+        </table>
+
+        <div class="callout danger">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <div class="callout-title">Important — two places for new icons</div>
+                <p>When adding an icon not in the built-in list, you must add it in <strong>two places</strong>:</p>
+            </div>
+        </div>
+
+        <p><strong>Place 1</strong> — in <code>app_config.dart</code>:</p>
+        <pre><code>'icon': 'fa_salad',</code></pre>
+
+        <p><strong>Place 2</strong> — in <code>lib/screens/menu_screen.dart</code> in the <code>_getFaIcon()</code> method:</p>
+        <pre><code>case 'fa_salad': return FontAwesomeIcons.leaf;</code></pre>
+
+        <h2>Built-in Icons</h2>
+        <p>These icons are already built-in and work without any changes:</p>
+        <table>
+            <tr><th>Code</th><th>Description</th><th>Code</th><th>Description</th></tr>
+            <tr><td><code>fa_pizza</code></td><td>🍕 Pizza</td><td><code>fa_burger</code></td><td>🍔 Burger</td></tr>
+            <tr><td><code>fa_martini</code></td><td>🍸 Martini</td><td><code>fa_bowl</code></td><td>🥣 Bowl</td></tr>
+            <tr><td><code>fa_ice_cream</code></td><td>🍦 Ice Cream</td><td><code>fa_mug</code></td><td>☕ Hot Mug</td></tr>
+            <tr><td><code>fa_fish</code></td><td>🐟 Fish</td><td><code>fa_wine</code></td><td>🍷 Wine</td></tr>
+            <tr><td><code>fa_beer</code></td><td>🍺 Beer</td><td><code>fa_cake</code></td><td>🎂 Cake</td></tr>
+            <tr><td><code>fa_hotdog</code></td><td>🌭 Hot Dog</td><td><code>fa_pepper</code></td><td>🌶️ Pepper</td></tr>
+            <tr><td><code>fa_carrot</code></td><td>🥕 Carrot</td><td><code>fa_cheese</code></td><td>🧀 Cheese</td></tr>
+            <tr><td><code>fa_egg</code></td><td>🥚 Egg</td><td><code>fa_bread</code></td><td>🍞 Bread</td></tr>
+            <tr><td><code>fa_shrimp</code></td><td>🦐 Shrimp</td><td><code>fa_drumstick</code></td><td>🍗 Chicken</td></tr>
+            <tr><td><code>fa_cookie</code></td><td>🍪 Cookie</td><td><code>fa_leaf</code></td><td>🌿 Leaf</td></tr>
+        </table>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div id="telegram" class="doc-section">
+        <h1>📱 Telegram Notifications</h1>
+        <p class="lead">Every time a guest submits a table reservation, you will instantly receive a Telegram message with their details.</p>
+
+        <h2>Creating a Bot</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Find @BotFather in Telegram</h4>
+                    <p>Open Telegram and search for <strong>@BotFather</strong> (the official bot with a blue checkmark).</p>
+                    <a href="images/bot.jpg" target="_blank">
+        <img src="images/bot.jpg" alt="BotFather in Telegram" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+    </a>
+                        <p>@BotFather in Telegram</p>
+                    </div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Create a New Bot</h4>
+                    <p>Send the command <code>/newbot</code> and follow the instructions:</p>
+                    <ul>
+                        <li>Enter a bot name, e.g. <strong>My Restaurant Bot</strong></li>
+                        <li>Enter a username (must end with <code>bot</code>), e.g. <strong>myrestaurant_bot</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Copy the Token</h4>
+                    <p>BotFather will send a token like: <code>1234567890:AAFtaxABx...</code> — copy it.</p>
+                    <p style="font-size:13px; color:#888; margin-top:4px;">Bot token from @BotFather</p>
+                </div>
+            </div>
+
+        <h2>Getting the Chat ID</h2>
+
+        <h3>Option A — Group or Channel</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Create a Group</h4>
+                    <p>Create a Telegram group or channel where reservation notifications will be sent.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Add the Bot to the Group</h4>
+                    <p>Add your bot to the group as an <strong>administrator</strong>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Send Any Message</h4>
+                    <p>Send any message in the group — this lets the bot see the chat.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Get the Chat ID</h4>
+                    <p>Open in your browser:</p>
+                    <pre><code>https://api.telegram.org/botYOUR_TOKEN/getUpdates</code></pre>
+                    <p>In the response find <code>"chat":{"id":</code> — that is your Chat ID. For groups it starts with a minus: <code>-1001234567890</code></p>
+                </div>
+            </div>
+        </div>
+
+        <h3>Option B — Personal Messages</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Find @userinfobot</h4>
+                    <p>In Telegram find <strong>@userinfobot</strong> and send <code>/start</code></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Copy Your ID</h4>
+                    <p>The bot will reply with your personal ID, e.g. <code>123456789</code> — no minus sign.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Send /start to Your Bot</h4>
+                    <p>Find your bot in Telegram and send it <code>/start</code> — this is required for personal messages.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Configuration in app_config.dart</h2>
+        <pre><code>static const String telegramToken = '1234567890:AAFtaxABx...';
+
+// For group/channel (with minus):
+static const String telegramChatId = '-1001234567890';
+
+// For personal messages (no minus):
+static const String telegramChatId = '123456789';</code></pre>
+
+    </div>
+
+    <!-- WORDPRESS -->
+    <div id="wordpress" class="doc-section">
+        <h1>🌐 WordPress — News &amp; Gallery</h1>
+        <p class="lead">News and gallery are loaded automatically from your WordPress site via REST API.</p>
+
+        <h2>Configuration</h2>
+        <pre><code>static const String wordpressUrl = 'https://your-site.com';</code></pre>
+
+        <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <div class="callout-title">No Trailing Slash</div>
+                <p>Set the URL without a trailing slash: <code>https://site.com</code> not <code>https://site.com/</code></p>
+            </div>
+        </div>
+
+        <h2>WordPress Requirements</h2>
+        <ul>
+            <li>WordPress 5.0 or higher</li>
+            <li>REST API enabled (enabled by default)</li>
+            <li>No plugins required</li>
+        </ul>
+
+        <h2>News</h2>
+        <p>Publish posts in <strong>WordPress → Posts</strong>. The app displays the 20 most recent posts.</p>
+
+        <a href="images/wordpress1.jpg" target="_blank">
+        <img src="images/wordpress1.jpg" alt="Opening project" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+    </a>
+            <p>Posts section in WordPress</p>
+       
+
+        <h2>Gallery</h2>
+        <p>Upload photos to <strong>WordPress → Media</strong>. The app displays the 50 most recent images.</p>
+
+        <<a href="images/wordpress2.jpg" target="_blank">
+        <img src="images/wordpress2.jpg" alt="Opening project" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+    </a>
+            <p>Media section in WordPress</p>
+        
+
+        <h2>If You Don't Have a Website</h2>
+        <pre><code>// Leave empty — news and gallery will hide automatically
+static const String wordpressUrl = '';</code></pre>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div id="onboarding" class="doc-section">
+        <h1>🎯 Onboarding</h1>
+        <p class="lead">Three screens shown only on the first app launch. They never appear again after that.</p>
+
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:32px;">
+            <div style="text-align:center;">
+                <img src="images/intro1.png" alt="Onboarding 1" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 1</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/intro2.png" alt="Onboarding 2" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 2</p>
+            </div>
+            <div style="text-align:center;">
+                <img src="images/intro3.png" alt="Onboarding 3" style="width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+                <p style="font-size:12px; color:#888; margin-top:8px;">Onboarding 3</p>
+            </div>
+        </div>
+
+        <h2>Customizing Text</h2>
+        <p>Open <code>lib/screens/onboarding_screen.dart</code> and find the <code>_pages</code> list:</p>
+        <pre><code>final List&lt;Map&lt;String, String&gt;&gt; _pages = [
+  {
+    'title': 'Welcome!',
+    'description': 'Your description for the first screen.',
+    'image': 'assets/intro/intro1.jpg',
+  },
+  {
+    'title': 'Title 2',
+    'description': 'Description for the second screen.',
+    'image': 'assets/intro/intro2.jpg',
+  },
+  {
+    'title': 'Title 3',
+    'description': 'Description for the third screen.',
+    'image': 'assets/intro/intro3.jpg',
+  },
+];</code></pre>
+
+        <h2>Adding Images</h2>
+        <p>Copy your photos to:</p>
+        <pre><code>assets/intro/intro1.jpg
+assets/intro/intro2.jpg
+assets/intro/intro3.jpg</code></pre>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">Recommended Size</div>
+                <p>Images should be vertical, recommended size <strong>1080×1920 px</strong> (9:16 aspect ratio)</p>
+            </div>
+        </div>
+
+        <h2>Reset Onboarding for Testing</h2>
+        <p>To see the onboarding screens again — uninstall and reinstall the app, or clear app data in your phone settings.</p>
+    </div>
+
+    <!-- APP ICON -->
+    <div id="appicon" class="doc-section">
+        <h1>🖼️ App Icon</h1>
+        <p class="lead">The app icon displayed on the phone's home screen.</p>
+
+        <h2>Preparing the Icon</h2>
+        <ul>
+            <li>Size: <strong>1024×1024 px</strong></li>
+            <li>Format: <strong>PNG</strong></li>
+            <li>For App Store: <strong>no transparent background</strong></li>
+        </ul>
+
+        <p>Save the icon to:</p>
+        <pre><code>assets/icon/icon.png</code></pre>
+
+        <h2>Adaptive Icon Setup</h2>
+        <p>In <code>pubspec.yaml</code> set the adaptive icon background color (for Android 8+):</p>
+        <pre><code>flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#E85D26"  # your background color
+  adaptive_icon_foreground: "assets/icon/icon.png"</code></pre>
+
+        <h2>Generate Icons</h2>
+        <pre><code>flutter pub get
+dart run flutter_launcher_icons</code></pre>
+
+        <div class="callout success">
+            <div class="callout-icon">✅</div>
+            <div class="callout-content">
+                <div class="callout-title">Done!</div>
+                <p>Icons are automatically generated for all Android and iOS screen sizes.</p>
+            </div>
+        </div>
+
+      
+    </div>
+
+    <!-- SPLASH -->
+    <div id="splash" class="doc-section">
+        <h1>💫 Splash Screen</h1>
+        <p class="lead">The loading screen shown when the app launches.</p>
+
+        <h2>Configuration</h2>
+        <p>In <code>pubspec.yaml</code> set the background color and image:</p>
+        <pre><code>flutter_native_splash:
+  color: "#000000"          # background color
+  image: assets/icon/icon.png
+  android_12:
+    image: assets/icon/icon.png
+    color: "#000000"</code></pre>
+
+        <h2>Apply Changes</h2>
+        <pre><code>dart run flutter_native_splash:create</code></pre>
+
+        
+    </div>
+
+    <!-- COLORS -->
+    <div id="colors" class="doc-section">
+        <h1>🎨 Colors &amp; Theme</h1>
+        <p class="lead">Customizing the app's color scheme.</p>
+
+        <h2>Color Settings</h2>
+        <p>In <code>app_config.dart</code>:</p>
+        <pre><code>static const Color backgroundColor = Color(0xFF0A0A0A); // app background
+static const Color surfaceColor = Color(0xFF141414);    // card color
+static const Color accentColor = Color(0xFFE85D26);     // accent color</code></pre>
+
+        <h2>How to Set a Color</h2>
+        <p>Colors use the format <code>Color(0xFFRRGGBB)</code> where:</p>
+        <ul>
+            <li><code>FF</code> — 100% opacity</li>
+            <li><code>RRGGBB</code> — HEX color code</li>
+        </ul>
+
+        <p>For example, for color <code>#E85D26</code>: <code>Color(0xFFE85D26)</code></p>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">Color Picker</div>
+                <p>Use <a href="https://colorpicker.me">colorpicker.me</a> to pick a color and get the HEX code.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE -->
+    <div id="firebase" class="doc-section">
+        <h1>🔔 Firebase Push Notifications</h1>
+        <p class="lead">Send push notifications to all app users via Firebase Cloud Messaging.</p>
+
+        <h2>Setting Up Firebase</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Create a Firebase Project</h4>
+                    <p>Go to <a href="https://console.firebase.google.com">console.firebase.google.com</a> → Add project → enter a name.</p>
+                    <a href="images/firebase1.jpg" target="_blank">
+        <img src="images/firebase1.jpg" alt="Opening project" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+    </a>
+                        <p>Creating a new Firebase project</p>
+                   
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Add an Android App</h4>
+                    <p>On the project page click the Android icon → enter the package name from <code>android/app/build.gradle.kts</code></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Download google-services.json</h4>
+                    <p>Download <code>google-services.json</code> and copy it to <code>android/app/</code></p>
+                    
+                </div>
+            </div>
+        </div>
+
+        <h2>Sending Notifications</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Open Firebase Console</h4>
+                    <p>Go to <a href="https://console.firebase.google.com">console.firebase.google.com</a> → your project</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Open Messaging</h4>
+                    <p>In the left menu: <strong>Engage → Messaging</strong></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Create a Notification</h4>
+                    <p>Click <strong>Create your first campaign → Firebase Notification messages</strong></p>
+                    <a href="images/firebase2.jpg" target="_blank">
+        <img src="images/firebase2.jpg" alt="Firebase" style="max-width:100%; border-radius:8px; margin:16px 0; cursor:pointer; display:block;">
+    </a>
+                        <p>Creating a notification in Firebase Console</p>
+                    
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Fill In and Send</h4>
+                    <p>Enter a title and text → select your app → click <strong>Publish</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNING -->
+    <div id="signing" class="doc-section">
+        <h1>🔐 APK Signing</h1>
+        <p class="lead">To publish to app stores, your APK must be signed with your own key.</p>
+
+        <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <div class="callout-title">Keep your keystore file safe!</div>
+                <p>Store the <code>.jks</code> file and its password in a safe place. Without them you won't be able to update the app in the store.</p>
+            </div>
+        </div>
+
+        <h2>Creating a Signing Key</h2>
+        <p>Run this command in the terminal (once only):</p>
+        <pre><code>keytool -genkey -v -keystore C:\my_keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mykey</code></pre>
+
+        <p>Fill in the fields:</p>
+        <table>
+            <tr><th>Field</th><th>Example</th></tr>
+            <tr><td>Keystore password</td><td>create a strong password</td></tr>
+            <tr><td>First and last name</td><td>Your Name</td></tr>
+            <tr><td>Organization</td><td>Your Organization</td></tr>
+            <tr><td>City</td><td>New York</td></tr>
+            <tr><td>Country code</td><td>US</td></tr>
+        </table>
+
+        <h2>Creating key.properties</h2>
+        <p>Create the file <code>android/key.properties</code>:</p>
+        <pre><code>storePassword=YOUR_PASSWORD
+keyPassword=YOUR_PASSWORD
+keyAlias=mykey
+storeFile=/path/to/my_keystore.jks</code></pre>
+
+        <div class="callout danger">
+            <div class="callout-icon">🔒</div>
+            <div class="callout-content">
+                <div class="callout-title">Security</div>
+                <p>Never add <code>key.properties</code> to a Git repository. The file is already listed in <code>.gitignore</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUILD -->
+    <div id="build" class="doc-section">
+        <h1>📦 Build APK</h1>
+        <p class="lead">Building a signed APK for publishing to app stores.</p>
+
+        <h2>Updating the Version</h2>
+        <p>Before each new release, update the version in <code>pubspec.yaml</code>:</p>
+        <pre><code>version: 1.0.1+2
+#        ^^^^^  ^
+#        version  build number (must be higher than previous)</code></pre>
+
+        <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <div class="callout-title">Build Number</div>
+                <p>The number after <code>+</code> must be strictly higher than the previous version. Otherwise the store will reject the update.</p>
+            </div>
+        </div>
+
+        <h2>Build APK</h2>
+        <pre><code>flutter build apk --release --split-per-abi</code></pre>
+
+        <p>Output files:</p>
+        <table>
+            <tr><th>File</th><th>Size</th><th>Purpose</th></tr>
+            <tr><td><code>app-arm64-v8a-release.apk</code></td><td>~18 MB</td><td>✅ Modern phones (recommended)</td></tr>
+            <tr><td><code>app-armeabi-v7a-release.apk</code></td><td>~16 MB</td><td>Older phones</td></tr>
+            <tr><td><code>app-x86_64-release.apk</code></td><td>~20 MB</td><td>Emulators</td></tr>
+        </table>
+
+        <h2>Build AAB (for Google Play)</h2>
+        <pre><code>flutter build appbundle --release</code></pre>
+    </div>
+
+    <!-- RUSTORE -->
+    <div id="rustore" class="doc-section">
+        <h1>🏪 Publishing to App Stores</h1>
+        <p class="lead">Step-by-step guide for publishing the app to Google Play, AppGallery and other stores.</p>
+
+        <h2>What You Need to Prepare</h2>
+        <ul>
+            <li>Signed APK or AAB file</li>
+            <li>App icon <strong>512×512 px</strong></li>
+            <li>At least <strong>2-3 screenshots</strong> (size 1080×1920 px)</li>
+            <li>Short description (up to 80 characters)</li>
+            <li>Full description (up to 4000 characters)</li>
+            <li>Privacy policy</li>
+        </ul>
+
+        <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+                <div class="callout-title">Screenshot Tip</div>
+                <p>Take screenshots on a real device or emulator with good-looking demo data. The first screenshot is the most important — it's visible in search results.</p>
+            </div>
+        </div>
+
+        <h2>Google Play</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Register a Developer Account</h4>
+                    <p>Go to <a href="https://play.google.com/console">play.google.com/console</a>. One-time fee — <strong>$25</strong>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Create a New App</h4>
+                    <p>Click <strong>Create app</strong>, select the language and app type.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Fill In Store Listing</h4>
+                    <p>Fill in the title, description, add screenshots and icon under <strong>Store listing → Main store listing</strong>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Upload the AAB File</h4>
+                    <p>Google Play accepts AAB format. Build with:</p>
+                    <pre><code>flutter build appbundle --release</code></pre>
+                    <p>Upload the file via <strong>Releases → Production → Create new release</strong></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h4>Add Privacy Policy</h4>
+                    <p>In <strong>Policy → Privacy policy</strong> add a link to your privacy policy page.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">6</div>
+                <div class="step-content">
+                    <h4>Submit for Review</h4>
+                    <p>Click <strong>Send for review</strong>. First review takes up to 7 days, subsequent ones — 1-3 days.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>AppGallery (Huawei)</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Register as a Developer</h4>
+                    <p>Go to <a href="https://developer.huawei.com/consumer/en/appgallery">developer.huawei.com</a> — registration is free.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Create App and Fill in Details</h4>
+                    <p>Add the name, description, screenshots and icon.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Upload the APK</h4>
+                    <p>AppGallery accepts APK format:</p>
+                    <pre><code>flutter build apk --release --split-per-abi</code></pre>
+                    <p>Upload <code>app-arm64-v8a-release.apk</code></p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h4>Add Privacy Policy</h4>
+                    <p>Add a link to your privacy policy.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h4>Submit for Review</h4>
+                    <p>Review takes 1-5 business days.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>App Store (iOS)</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Register an Apple Developer Account</h4>
+                    <p>Go to <a href="https://developer.apple.com/programs/">developer.apple.com</a> — annual fee <strong>$99/year</strong>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Build for iOS</h4>
+                    <p>Build the app using Xcode on macOS and upload it via <strong>Xcode → Organizer → Distribute App</strong>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Submit for Review</h4>
+                    <p>Review typically takes 1-3 business days.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Publishing an Update (for all stores)</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Bump Version in pubspec.yaml</h4>
+                    <pre><code>version: 1.0.1+2  # version and build number (must increase)</code></pre>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Build the New File</h4>
+                    <pre><code># For Google Play (AAB):
+flutter build appbundle --release
+
+# For AppGallery / other stores (APK):
+flutter build apk --release --split-per-abi</code></pre>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Upload the Update</h4>
+                    <p>In each store's console create a new release and upload the file.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Store Comparison</h2>
+        <table>
+            <tr><th>Store</th><th>Cost</th><th>Format</th><th>Review time</th></tr>
+            <tr><td><strong>Google Play</strong></td><td>$25 (one-time)</td><td>AAB</td><td>1-7 days</td></tr>
+            <tr>
+            <tr><td><strong>AppGallery</strong></td><td>Free</td><td>APK</td><td>1-5 days</td></tr>
+            <tr><td><strong>App Store (iOS)</strong></td><td>$99/year</td><td>IPA</td><td>1-3 days</td></tr>
+        </table>
+    </div>
+
+
+    <!-- FAQ -->
+    <div id="faq" class="doc-section">
+        <h1>❓ FAQ</h1>
+        <p class="lead">Answers to frequently asked questions.</p>
+
+        <h3>Gallery and news are not loading</h3>
+        <p>Check that <code>wordpressUrl</code> in <code>app_config.dart</code> is correct. The URL must have no trailing slash and no <code>/wp-json/</code></p>
+
+        <h3>Reservations are not arriving in Telegram</h3>
+        <p>Check the following:</p>
+        <ul>
+            <li><code>telegramToken</code> is fully copied from @BotFather</li>
+            <li><code>telegramChatId</code> for a group starts with a minus sign <code>-</code></li>
+            <li>The bot is added to the group as an administrator</li>
+            <li>For personal messages — send <code>/start</code> to the bot first</li>
+        </ul>
+
+        <h3>PDF is not opening</h3>
+        <p>Make sure:</p>
+        <ul>
+            <li>The file is copied to <code>assets/pdfs/</code></li>
+            <li>The filename in <code>app_config.dart</code> exactly matches the actual file</li>
+            <li>The folder is registered in <code>pubspec.yaml</code> under <code>assets</code></li>
+        </ul>
+
+        <h3>Menu icon is not showing</h3>
+        <p>When adding a new Font Awesome icon you must add it in two places — in <code>app_config.dart</code> and in the <code>_getFaIcon()</code> method in <code>menu_screen.dart</code></p>
+
+        <h3>Build error — different roots</h3>
+                <p>The project is on a different drive from the Flutter cache. Fix: in Android Studio go to <strong>File → Settings → Languages &amp; Frameworks → Flutter</strong> → set the correct path to Flutter SDK.</p>
+
+        <h3>Push notifications are not arriving</h3>
+        <p>Make sure:</p>
+        <ul>
+            <li>The <code>google-services.json</code> file is copied to <code>android/app/</code></li>
+            <li>The package name in Firebase matches <code>applicationId</code> in <code>build.gradle.kts</code></li>
+            <li>The app has been granted notification permissions</li>
+        </ul>
+
+        <h3>How to reset onboarding for testing</h3>
+        <p>Uninstall and reinstall the app, or clear app data via <strong>Phone Settings → Apps → Pizza Mart → Clear Data</strong></p>
+    </div>
+
+    <!-- CONTACTS -->
+    <div id="contacts" class="doc-section">
+        <h1>📞 Contacts &amp; Support</h1>
+        <p class="lead">If you have questions about installation, setup or usage — reach out via any convenient channel.</p>
+
+        <h2>Email</h2>
+        <table>
+            <tr><th>Type</th><th>Address</th></tr>
+            <tr><td>Customer Support</td><td>camlife73@gmail.com</td></tr>
+            <tr><td>Business Inquiries</td><td>camlife73@gmail.com</td></tr>
+        </table>
+
+        <h2>Social Media</h2>
+<table>
+    <tr><th>Platform</th><th>Link</th></tr>
+    <tr><td>Telegram Channel</td><td><a href="https://t.me/webskill_academy" target="_blank">https://t.me/webskill_academy</a></td></tr>
+    <tr><td>Telegram Support Chat</td><td><a href="https://t.me/danlarin" target="_blank">https://t.me/danlarin</a></td></tr>
+    <tr></tr>
+    <tr></tr>
+</table>
+
+<h2>Source Code</h2>
+<table>
+    <tr><th>Platform</th><th>Link</th></tr>
+    <tr><td>GitHub</td><td><a href="https://github.com/danlarov" target="_blank">https://github.com/danlarov</a></td></tr>
+    <tr></tr>
+</table>
+
+<h2>Marketplaces</h2>
+<table>
+    <tr><th>Platform</th><th>Profile Link</th></tr>
+    <tr><td>CodeCanyon</td><td><a href="https://codecanyon.net" target="_blank">https://codecanyon.net</a></td></tr>
+</table>
+
+        <div class="callout info">
+            <div class="callout-icon">⏰</div>
+            <div class="callout-content">
+                <div class="callout-title">Response Time</div>
+                <p>I respond on business days. Usually within 24 hours.</p>
+            </div>
+        </div>
+
+        <h2>Before Contacting Support</h2>
+        <p>Please check the following first:</p>
+        <ul>
+            <li>Read the <strong>FAQ</strong> section — the answer may already be there</li>
+            <li>Make sure you are using Flutter <strong>3.41.6 or above</strong></li>
+            <li>When reporting a bug — include the error text from the terminal</li>
+            <li>Include your Android Studio version and operating system</li>
+        </ul>
+    </div>
+
+    <!-- CHANGELOG -->
+    <div id="changelog" class="doc-section">
+        <h1>📝 Changelog</h1>
+
+        <h2>v1.0.0 — Initial Release</h2>
+        <ul>
+            <li>✅ Home screen with banner, gallery and news</li>
+            <li>✅ PDF menu with built-in viewer</li>
+            <li>✅ Reservation form with Telegram notification</li>
+            <li>✅ News from WordPress</li>
+            <li>✅ Gallery from WordPress media</li>
+            <li>✅ Contacts screen with Google Maps</li>
+            <li>✅ Onboarding — 3 screens on first launch</li>
+            <li>✅ Push notifications via Firebase FCM</li>
+            <li>✅ Font Awesome icons for menu</li>
+            <li>✅ Custom bottom navigation with raised Home button</li>
+            <li>✅ Splash screen</li>
+            <li>✅ Privacy policy built into the app</li>
+        </ul>
+    </div>
+
+</main>
+
+<script>
+    function show(section) {
+        // Hide all sections
+        document.querySelectorAll('.doc-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+        // Show selected
+        document.getElementById(section).classList.add('active');
+
+        // Activate nav item
+        event.target.classList.add('active');
+
+        // Scroll to top
+        document.querySelector('.main').scrollTop = 0;
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
